@@ -108,18 +108,17 @@ def enviar_correo_reporte():
         msg = MIMEMultipart()
         msg['From'] = config_email['email_remitente']
         msg['To'] = config_email['destinatario']
-        msg['Subject'] = f"Reporte de usuarios que NO subieron - {archivo_reporte}"
+        msg['Subject'] = f"REPORTE DE LAS PERSONAS QUE NO SUBIERON LAS COPIAS DE SEGURIDAD - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
         
         # Cuerpo del mensaje
         cuerpo = f"""
-        Buen día,
+        Buen día Sr.Jesus,
         
-        Adjunto se encuentra el reporte de usuarios que no subieron archivos o disminuyeron su tamaño.
+        Adjunto se encuentra el reporte de usuarios que no subieron archivos o disminuyeron su tamaño de las copias de seguridad.
         
-        Archivo: {archivo_reporte}
-        Fecha de generación: {archivo_reporte.replace('reporte_no_subieron_', '').replace('.xlsx', '')}
         
-        Este es un mensaje automático.
+        Este es un mensaje automático no responder.
+        Quedo atento.
         """
         msg.attach(MIMEText(cuerpo, 'plain'))
         
